@@ -38,6 +38,8 @@
 [ 0 0.5 ]
 
 
+
+
 **Learnable bias** `b = 0.5`  
 **Activation** `σ` = ReLU (which is `max(0, x)`).
 
@@ -47,9 +49,9 @@
 
 We want to compute the output at position `(i=0, j=0)`. Using the formula you provided:
 
-\[
+$$
 (I*K)(0,0) = \sum_{c=1}^{C_{in}} \sum_{m=0}^{H_k-1} \sum_{n=0}^{W_k-1} I_c(0+m, 0+n) \cdot K_c(m, n)
-\]
+$$
 
 Since `Hk=2` and `Wk=2`, `m` goes from `0` to `1`, and `n` goes from `0` to `1`.  
 We expand this step‑by‑step for each channel.
@@ -57,9 +59,9 @@ We expand this step‑by‑step for each channel.
 ---
 
 #### **Channel 1** (`c=1`)
-\[
+$$
 \sum_{m=0}^{1} \sum_{n=0}^{1} I_1(m,n) \cdot K_1(m,n)
-\]
+$$
 This is:
 - `m=0, n=0`: `I₁(0,0) * K₁(0,0) = 1 * 0 = 0`
 - `m=0, n=1`: `I₁(0,1) * K₁(0,1) = 2 * 1 = 2`
@@ -71,9 +73,9 @@ This is:
 ---
 
 #### **Channel 2** (`c=2`)
-\[
+$$
 \sum_{m=0}^{1} \sum_{n=0}^{1} I_2(m,n) \cdot K_2(m,n)
-\]
+$$
 - `m=0, n=0`: `I₂(0,0) * K₂(0,0) = 9 * 1 = 9`
 - `m=0, n=1`: `I₂(0,1) * K₂(0,1) = 8 * 0 = 0`
 - `m=1, n=0`: `I₂(1,0) * K₂(1,0) = 6 * 0 = 0`
@@ -84,9 +86,9 @@ This is:
 ---
 
 #### **Channel 3** (`c=3`)
-\[
+$$
 \sum_{m=0}^{1} \sum_{n=0}^{1} I_3(m,n) \cdot K_3(m,n)
-\]
+$$
 - `m=0, n=0`: `I₃(0,0) * K₃(0,0) = 2 * 0.5 = 1`
 - `m=0, n=1`: `I₃(0,1) * K₃(0,1) = 4 * 0 = 0`
 - `m=1, n=0`: `I₃(1,0) * K₃(1,0) = 8 * 0 = 0`
@@ -98,9 +100,9 @@ This is:
 
 ### 3. Sum Across All Channels
 
-\[
+$$
 (I*K)(0,0) = 8 + 4 + 6 = 18
-\]
+$$
 
 ---
 
@@ -108,15 +110,15 @@ This is:
 
 Using the final formula:
 
-\[
+$$
 O(0,0) = \sigma\big((I*K)(0,0) + b\big)
-\]
+$$
 
 Plug in the values:
 
-\[
+$$
 O(0,0) = \text{ReLU}(18 + 0.5) = \text{ReLU}(18.5) = 18.5
-\]
+$$
 
 *(Since 18.5 > 0, ReLU leaves it unchanged.)*
 
